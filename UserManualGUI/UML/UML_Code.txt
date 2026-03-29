@@ -1,0 +1,58 @@
+﻿Використано було ресурс https://www.planttext.com/
+
+@startuml
+skinparam classAttributeIconSize 0
+skinparam monochrome true
+skinparam shadowing false
+
+interface IDocumentComponent {
+  + GetTitle() : string
+  + Search(keyword: string, results: List<Article>) : void
+}
+
+class Section {
+  + Title : string
+  - Components : List<IDocumentComponent>
+  + Section(title: string)
+  + AddComponent(component: IDocumentComponent) : void
+  + GetTitle() : string
+  + Search(keyword: string, results: List<Article>) : void
+}
+
+class Article {
+  + Id : int
+  + Title : string
+  - Content : string
+  + Tags : List<string>
+  - History : List<ArticleVersion>
+  + Article(...)
+  + UpdateContent(newContent: string, author: User) : void
+  + GetTitle() : string
+  + Search(keyword: string, results: List<Article>) : void
+}
+
+class ArticleVersion <<Memento>> {
+  - ModifiedDate : DateTime
+  - ContentSnapshot : string
+  - Author : User
+  + ArticleVersion(content: string, author: User)
+}
+
+class User {
+  + Username : string
+  + Role : string
+  + User(username: string, role: string)
+}
+
+class SearchEngine {
+  + ExecuteSearch(root: IDocumentComponent, keyword: string) : List<Article>
+}
+
+IDocumentComponent <|.. Section : Реалізує
+IDocumentComponent <|.. Article : Реалізує
+Section o--> "0..*" IDocumentComponent : Містить (Composite)
+Article *--> "0..*" ArticleVersion : Історія (Memento)
+ArticleVersion o--> "1" User : Автор
+SearchEngine ..> IDocumentComponent : Обходить дерево
+
+@enduml
