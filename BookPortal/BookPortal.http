@@ -1,6 +1,0 @@
-@BookPortal_HostAddress = http://localhost:5225
-
-GET {{BookPortal_HostAddress}}/weatherforecast/
-Accept: application/json
-
-###
