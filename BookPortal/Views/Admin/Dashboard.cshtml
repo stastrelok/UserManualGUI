@@ -1,0 +1,68 @@
+﻿@{
+    ViewData["Title"] = "Панель адміністратора";
+}
+
+<div class="container mt-4">
+    <h2 class="text-primary mb-4">⚡ Адміністративна панель</h2>
+    <hr />
+
+    <!-- Картки статистики -->
+    <div class="row mt-4 mb-5">
+        <div class="col-md-4">
+            <div class="card text-white bg-primary mb-3 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Користувачі</h5>
+                    <p class="card-text display-6">@ViewBag.UsersCount</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-white bg-success mb-3 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Книги</h5>
+                    <p class="card-text display-6">@ViewBag.BooksCount</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-white bg-warning text-dark mb-3 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Відгуки</h5>
+                    <p class="card-text display-6">@ViewBag.ReviewsCount</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Блок швидких дій -->
+    <div class="row mt-4">
+        <div class="col-md-12">
+            <div class="card shadow-sm border-0">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0">Керування контентом</h5>
+                </div>
+                <div class="card-body p-4">
+                    <p>Використовуйте кнопки нижче для наповнення та редагування каталогу вашої бібліотеки.</p>
+                    
+                    <div class="d-flex gap-3">
+                        <a asp-action="ManageBooks" class="btn btn-primary btn-lg shadow-sm">
+                            📚 Керувати списком книг
+                        </a>
+                        <a asp-action="Create" class="btn btn-success btn-lg shadow-sm">
+                            ➕ Додати нову книгу
+                        </a>
+                        <a asp-action="ManageAuthors" class="btn btn-secondary btn-lg shadow-sm">
+                            ✍️ Керувати авторами
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <a asp-controller="Book" asp-action="Index" class="btn btn-outline-secondary">
+            ← Повернутися на головну
+        </a>
+    </div>
+</div>

@@ -1,0 +1,16 @@
+﻿@model BookPortal.Models.Entities.Author
+
+<h2>Редагувати автора</h2>
+<form asp-action="EditAuthor" method="post">
+    <input type="hidden" asp-for="Id" />
+    <div class="mb-3">
+        <label>Ім'я автора</label>
+        <input asp-for="Name" class="form-control" required />
+    </div>
+    <div class="mb-3">
+        <label>Країна</label>
+        <input asp-for="Country" class="form-control" required />
+    </div>
+    <button type="submit" class="btn btn-primary">Оновити</button>
+    <a asp-action="ManageAuthors" class="btn btn-secondary">Скасувати</a>
+</form>

@@ -1,0 +1,18 @@
+﻿@model List<BookPortal.ViewModels.BookListViewModel>
+
+<h2 class="mb-4">Каталог книг</h2>
+<div class="row">
+    @foreach(var book in Model)
+    {
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">@book.Title</h5>
+                    <p class="card-text text-muted">Автор: @book.AuthorName</p>
+                    <p class="card-text">Рік видання: @book.PublishYear</p>
+                    <a asp-action="Details" asp-route-id="@book.Id" class="btn btn-primary w-100">Детальніше</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
